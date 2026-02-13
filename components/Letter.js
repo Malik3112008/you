@@ -7,7 +7,7 @@ import Confetti from "./Confetti";
 export default function Letter({ isVisible, onContinue }) {
     const [showContent, setShowContent] = useState(false);
     const [typedText, setTypedText] = useState("");
-    const fullText = "Every moment with you is a treasure. You bring so much joy and love into my life. Will you be my Valentine?";
+    const fullText = "Setiap detik bersamamu adalah anugerah terindah. Kamu membawa begitu banyak kebahagiaan dan cinta dalam hidupku. Maukah kamu menjadi Valentine-ku?";
 
     useEffect(() => {
         if (isVisible) {
@@ -41,19 +41,19 @@ export default function Letter({ isVisible, onContinue }) {
                 {showContent && (
                     <div className={styles.content}>
                         <div className={styles.glassInner}>
-                            <h2 className={styles.header}>Untuk yang Spesial</h2>
+                            <h2 className={styles.header}>Untuk Kamu yang Spesial</h2>
                             <p className={styles.text}>
                                 {typedText}
                                 <span className={styles.cursor}>|</span>
                             </p>
 
                             <div className={styles.signature}>
-                                Thinking of you always, <br />
-                                <span className={styles.signName}>Your Secret Admirer</span>
+                                Selalu memikirkanmu, <br />
+                                <span className={styles.signName}>Pengagum Rahasiamu</span>
                             </div>
 
                             <button className={styles.button} onClick={onContinue}>
-                                Yes, I will! 💖
+                                Iya, Aku Mau! 💖
                             </button>
                         </div>
                     </div>

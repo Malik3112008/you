@@ -12,8 +12,8 @@ export default function Header() {
 
     return (
         <header className={`${styles.header} ${visible ? styles.visible : ''}`}>
-            <h1 className={styles.title}>💝 Happy Valentine's Day 💝</h1>
-            <p className={styles.subtitle}>Click the envelope to reveal a special message</p>
+            <h1 className={styles.title}>💝 Tulus Dariku 💝</h1>
+            <p className={styles.subtitle}>Klik amplop untuk membuka pesan spesial</p>
         </header>
     );
 }

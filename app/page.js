@@ -33,7 +33,7 @@ export default function Home() {
 
   const handleContinue = () => {
     soundManagerRef.current?.play('click');
-    alert("Yay! Happy Valentine's Day! 💖");
+    alert("Yey! Selamat Hari Valentine! 💖");
   };
 
   return (
