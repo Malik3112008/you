@@ -1,66 +1,79 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import Header from "@/components/Header";
+import Envelope from "@/components/Envelope";
+import Letter from "@/components/Letter";
+import FloatingHearts from "@/components/FloatingHearts";
+import LoadingScreen from "@/components/LoadingScreen";
+import SoundManager from "@/components/SoundManager";
+import CustomCursor from "@/components/CustomCursor";
+import AnimatedBackground from "@/components/AnimatedBackground";
 
 export default function Home() {
+  const [loading, setLoading] = useState(true);
+  const [envelopeOpened, setEnvelopeOpened] = useState(false);
+  const [letterVisible, setLetterVisible] = useState(false);
+  const soundManagerRef = useRef(null);
+
+  const handleLoadingComplete = () => {
+    setLoading(false);
+  };
+
+  const handleEnvelopeOpen = () => {
+    setEnvelopeOpened(true);
+    soundManagerRef.current?.play('open');
+    soundManagerRef.current?.play('bgm'); // Try to start BG music on first interaction
+
+    setTimeout(() => {
+      soundManagerRef.current?.play('reveal');
+      setLetterVisible(true);
+    }, 800);
+  };
+
+  const handleContinue = () => {
+    soundManagerRef.current?.play('click');
+    alert("Yay! Happy Valentine's Day! 💖");
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        width: "100%",
+        minHeight: "100vh",
+        padding: "20px",
+        position: "relative",
+        opacity: loading ? 0 : 1,
+        transition: 'opacity 1s ease-in'
+      }}
+    >
+      <LoadingScreen onComplete={handleLoadingComplete} />
+
+      {!loading && (
+        <>
+          <CustomCursor />
+          <AnimatedBackground />
+          <SoundManager ref={soundManagerRef} />
+          <FloatingHearts count={20} />
+
+          <div style={{
+            position: 'relative',
+            zIndex: 10,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            width: '100%',
+            maxWidth: '800px'
+          }}>
+            <Header />
+            <Envelope onOpen={handleEnvelopeOpen} />
+            <Letter isVisible={letterVisible} onContinue={handleContinue} />
+          </div>
+        </>
+      )}
+    </main>
   );
 }

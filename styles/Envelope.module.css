@@ -1,0 +1,149 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    perspective: 1000px;
+    z-index: 5;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg), var(--shadow-neon);
+}
+
+.container:hover .envelope {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(255, 20, 147, 0.4);
+}
+
+.envelope.open {
+    transform: rotateX(180deg);
+    /* Keep hover effect disabled when open */
+    pointer-events: none;
+}
+
+.front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 2;
+}
+
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background-color: #fff0f5;
+    transform: rotateX(180deg);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--primary);
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+    z-index: 1;
+}
+
+/* The Flap */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 110px solid #ff85c2;
+    /* Lighter pink for contrast */
+    transform-origin: top;
+    transition: transform 0.4s 0.4s ease-in-out;
+    z-index: 10;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+    transition-delay: 0s;
+}
+
+/* Decorative Heart */
+.heart {
+    background-color: var(--white);
+    width: 50px;
+    height: 50px;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: pulse 2s infinite, glow 2s infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    z-index: 11;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    background-color: var(--white);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -25px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 25px;
+}
+
+/* Light bloom effect */
+.envelope::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+@media (min-width: 480px) {
+    .container {
+        height: 350px;
+    }
+
+    .envelope {
+        width: 360px;
+        height: 250px;
+    }
+
+    .flap {
+        border-left-width: 180px;
+        border-right-width: 180px;
+        border-top-width: 125px;
+    }
+}
