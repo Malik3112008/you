@@ -7,11 +7,14 @@
     z-index: 5;
     margin-bottom: 50px;
     position: relative;
+    width: 100%;
 }
 
 .envelope {
     position: relative;
     width: 320px;
+    max-width: 90vw;
+    /* Responsive width */
     height: 220px;
     background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
     transform-style: preserve-3d;
@@ -28,7 +31,6 @@
 
 .envelope.open {
     transform: rotateX(180deg);
-    /* Keep hover effect disabled when open */
     pointer-events: none;
 }
 
@@ -73,11 +75,29 @@
     border-left: 160px solid transparent;
     border-right: 160px solid transparent;
     border-top: 110px solid #ff85c2;
-    /* Lighter pink for contrast */
     transform-origin: top;
     transition: transform 0.4s 0.4s ease-in-out;
     z-index: 10;
     filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* Adjust flap for responsive width using calc or media queries is hard with borders. 
+   We keep it simpler or use SVG. Sticking to CSS borders means we need to fit the max-width.
+   If width is 90vw (e.g. 290px), flap borders (160px) are too wide (320px).
+   We accept some truncation or overflow hidden on container or adjust flap.
+*/
+
+/* Mobile Adjustment for Flap */
+@media (max-width: 350px) {
+    .envelope {
+        height: 180px;
+    }
+
+    .flap {
+        border-left-width: 140px;
+        border-right-width: 140px;
+        border-top-width: 90px;
+    }
 }
 
 .envelope.open .flap {
@@ -86,7 +106,6 @@
     transition-delay: 0s;
 }
 
-/* Decorative Heart */
 .heart {
     background-color: var(--white);
     width: 50px;
@@ -118,7 +137,6 @@
     left: 25px;
 }
 
-/* Light bloom effect */
 .envelope::after {
     content: '';
     position: absolute;
@@ -139,6 +157,7 @@
     .envelope {
         width: 360px;
         height: 250px;
+        max-width: none;
     }
 
     .flap {
